@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #1c0f0a;
+  --bg-2: #2a1710;
+  --surface: #33200f;
+  --surface-2: #402818;
+  --panel: #f3e2bc;
+  --panel-2: #e9d3a3;
+  --cream: #f7ead0;
+  --ink: #2b1708;
+  --red: #c93a2e;
+  --red-dark: #9c2a20;
+  --green: #3f7d3a;
+  --gold: #e8a81c;
+  --wood: #6b4226;
+  --line: #241207;
+}
+
+html {
+  font-size: 18px;
+  scrollbar-color: #8a6238 #1c0f0a;
+}
+html, body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'VT323', 'Courier New', monospace;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath fill='%232b1708' d='M4 2h4v4h4v4h4v4h-6v4H6v4H4z'/%3E%3Cpath fill='%23f7ead0' d='M6 5h2v3h3v3h3v2h-5v3H7v3H6z'/%3E%3C/svg%3E") 3 2, auto;
+}
+button, a, input, select, canvas { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath fill='%232b1708' d='M4 2h4v4h4v4h4v4h-6v4H6v4H4z'/%3E%3Cpath fill='%23ffd968' d='M6 5h2v3h3v3h3v2h-5v3H7v3H6z'/%3E%3C/svg%3E") 3 2, pointer; }
+::selection { background: var(--gold); color: var(--ink); }
+:focus-visible { outline: 3px dashed var(--gold); outline-offset: 2px; }
+
+/* Pixel-Scrollbalken */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track {
+  background-color: #241207;
+  background-image: conic-gradient(#33200f 25%, #241207 0 50%, #33200f 0 75%, #241207 0);
+  background-size: 8px 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #8a6238;
+  border: 3px solid #241207;
+  box-shadow: inset 2px 2px 0 #c49a5e, inset -2px -2px 0 #54301f;
+}
+::-webkit-scrollbar-thumb:hover { background-color: #a87a46; }
+::-webkit-scrollbar-corner { background: #241207; }
+
+.font-pixel {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  letter-spacing: 0.02em;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.65);
+}
+h1, h2, h3 { text-shadow: 2px 2px 0 rgba(0,0,0,0.35); }
+
+/* Pixel-Schrift nicht künstlich fett verschmieren */
+.font-black, .font-bold, .font-semibold, .font-extrabold, strong, b { font-weight: 400 !important; }
+.text-xs { font-size: 0.85rem; }
+.text-sm { font-size: 1rem; }
+
+/* Nirgends moderne Rundungen oder weiche Schatten */
+[class*="rounded"] { border-radius: 0 !important; }
+[class*="shadow-"] { box-shadow: none !important; }
+
+/* Dithering statt Verlauf */
+.bg-pattern {
+  background-color: var(--bg);
+  background-image:
+    conic-gradient(rgba(232,168,28,0.10) 25%, transparent 0 50%, rgba(232,168,28,0.10) 0 75%, transparent 0),
+    conic-gradient(rgba(0,0,0,0.35) 25%, transparent 0 50%, rgba(0,0,0,0.35) 0 75%, transparent 0);
+  background-size: 8px 8px, 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+.bg-gradient-to-t {
+  background-image: conic-gradient(rgba(0,0,0,0.55) 25%, transparent 0 50%, rgba(0,0,0,0.55) 0 75%, transparent 0) !important;
+  background-size: 6px 6px !important;
+}
+
+/* Holzschild-Panel (dunkel) mit gestuften Ecken */
+.panel {
+  color: var(--cream);
+  background-color: var(--surface);
+  background-image:
+    conic-gradient(rgba(247,234,208,0.05) 25%, transparent 0 50%, rgba(247,234,208,0.05) 0 75%, transparent 0),
+    repeating-linear-gradient(0deg, transparent 0 14px, rgba(0,0,0,0.35) 14px 16px, rgba(247,234,208,0.06) 16px 18px, transparent 18px 32px);
+  background-size: 6px 6px, 100% 32px;
+  border: 3px solid var(--line);
+  box-shadow: inset 0 0 0 2px #54301f, inset 0 0 0 4px rgba(247,234,208,0.10);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px), 0 6px, 3px 6px, 3px 3px, 6px 3px);
+  filter: drop-shadow(0 5px 0 rgba(0,0,0,0.55));
+}
+/* Pergament-Panel (hell) */
+.panel-light {
+  background-color: var(--panel);
+  background-image:
+    conic-gradient(rgba(107,66,38,0.08) 25%, transparent 0 50%, rgba(107,66,38,0.08) 0 75%, transparent 0),
+    repeating-linear-gradient(0deg, transparent 0 30px, rgba(107,66,38,0.10) 30px 32px);
+  background-size: 6px 6px, 100% 32px;
+  color: var(--ink);
+  border: 3px solid var(--line);
+  box-shadow: inset 0 0 0 2px #c9a86a, inset 0 0 0 4px rgba(255,255,255,0.35);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px), 0 6px, 3px 6px, 3px 3px, 6px 3px);
+  filter: drop-shadow(0 5px 0 rgba(0,0,0,0.55));
+}
+.panel-light h2, .panel-light h3 { text-shadow: 2px 2px 0 rgba(107,66,38,0.35); }
+
+/* Buttons wie Holzschilder / Steinplatten */
+button { min-width: 0; max-width: 100%; }
+.pixel-btn {
+  overflow-wrap: anywhere;
+  border: 3px solid var(--line);
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,0.35), inset -2px -2px 0 rgba(0,0,0,0.35), 0 4px 0 rgba(0,0,0,0.65);
+  font-weight: 400;
+  font-family: inherit;
+  image-rendering: pixelated;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  cursor: inherit;
+  user-select: none;
+}
+.pixel-btn:hover:not(:disabled) { filter: brightness(1.12); }
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 2px 2px 0 rgba(0,0,0,0.3), inset -2px -2px 0 rgba(255,255,255,0.2), 0 1px 0 rgba(0,0,0,0.65);
+}
+.pixel-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Holzschild-Buttons direkt auf dem Hauptmenü-Bild */
+.wood-btn {
+  overflow-wrap: anywhere;
+  color: var(--cream);
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.75);
+  background-color: #6b4226;
+  background-image:
+    radial-gradient(circle at 11px 11px, #241207 3px, rgba(36,18,7,0) 4px),
+    radial-gradient(circle at calc(100% - 11px) 11px, #241207 3px, rgba(36,18,7,0) 4px),
+    radial-gradient(circle at 11px calc(100% - 11px), #241207 3px, rgba(36,18,7,0) 4px),
+    radial-gradient(circle at calc(100% - 11px) calc(100% - 11px), #241207 3px, rgba(36,18,7,0) 4px),
+    conic-gradient(rgba(247,234,208,0.07) 25%, transparent 0 50%, rgba(247,234,208,0.07) 0 75%, transparent 0),
+    repeating-linear-gradient(0deg, transparent 0 13px, rgba(36,18,7,0.55) 13px 15px, rgba(247,234,208,0.10) 15px 17px, transparent 17px 30px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 6px 6px, 100% 30px;
+  border: 3px solid var(--line);
+  box-shadow: inset 2px 2px 0 rgba(247,234,208,0.35), inset -2px -2px 0 rgba(0,0,0,0.45), 0 5px 0 rgba(0,0,0,0.7);
+  font-family: inherit;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+  user-select: none;
+}
+.wood-btn.danger { background-color: #8e2a20; }
+.wood-btn:hover:not(:disabled) { filter: brightness(1.14); }
+.wood-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 2px 2px 0 rgba(0,0,0,0.35), inset -2px -2px 0 rgba(247,234,208,0.2), 0 2px 0 rgba(0,0,0,0.7);
+}
+.wood-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.shop-btn {
+  border: 3px solid var(--line);
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,0.4), inset -2px -2px 0 rgba(107,66,38,0.35), 0 4px 0 rgba(0,0,0,0.55);
+  background-color: var(--panel);
+  background-image: conic-gradient(rgba(107,66,38,0.07) 25%, transparent 0 50%, rgba(107,66,38,0.07) 0 75%, transparent 0);
+  background-size: 6px 6px;
+  color: var(--ink);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  text-align: left;
+  font-family: inherit;
+}
+.shop-btn:hover { filter: brightness(1.06); }
+.shop-btn:active { transform: translateY(2px); box-shadow: inset 2px 2px 0 rgba(0,0,0,0.25), 0 2px 0 rgba(0,0,0,0.55); }
+.shop-btn.selected {
+  background-color: #ffd968;
+  outline: 3px solid var(--red);
+  outline-offset: -6px;
+}
+
+.tab-btn {
+  border: 3px solid var(--line);
+  border-bottom: none;
+  font-weight: 400;
+  font-family: inherit;
+  background-color: var(--surface-2);
+  background-image: repeating-linear-gradient(0deg, transparent 0 10px, rgba(0,0,0,0.3) 10px 12px);
+  color: var(--cream);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%, 0 4px);
+}
+.tab-btn:hover { filter: brightness(1.15); }
+.tab-btn.active {
+  background-color: var(--panel);
+  background-image: conic-gradient(rgba(107,66,38,0.08) 25%, transparent 0 50%, rgba(107,66,38,0.08) 0 75%, transparent 0);
+  background-size: 6px 6px;
+  color: var(--ink);
+}
+
+canvas.pixel-canvas, canvas.pix-icon {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+canvas.pix-icon { flex-shrink: 0; }
+
+.pixel-frame {
+  border: 4px solid var(--line);
+  box-shadow: inset 0 0 0 3px #54301f;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px);
+  filter: drop-shadow(0 6px 0 rgba(0,0,0,0.55));
+}
+
+.pip {
+  width: 16px; height: 10px;
+  border: 2px solid var(--line);
+  background: rgba(0,0,0,0.25);
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,0.25);
+}
+.pip.on { background: var(--gold); }
+
+input {
+  font-family: inherit;
+  background-image: conic-gradient(rgba(107,66,38,0.06) 25%, transparent 0 50%, rgba(107,66,38,0.06) 0 75%, transparent 0);
+  background-size: 6px 6px;
+}
